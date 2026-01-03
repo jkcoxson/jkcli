@@ -2,6 +2,8 @@
 name = "jkcli"
 version = "0.1.0"
 edition = "2024"
+description = "An opinionated and helpful CLI library"
+license = "MIT"
 
 [dependencies]
 dialoguer = { version = "0.12" }

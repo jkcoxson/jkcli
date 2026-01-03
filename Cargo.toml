@@ -1,0 +1,8 @@
+[package]
+name = "jkcli"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dialoguer = { version = "0.12" }
+owo-colors = { version = "4.2" }

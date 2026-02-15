@@ -74,7 +74,7 @@ Represents command-line flags (e.g., `--verbose`, `-v`). Can include:
 
 - Short forms with `with_short()`
 - Required values with `with_argument()`
-- Short-circuit behavior with `with_short_curcuit()`
+- Short-circuit behavior with `with_short_circuit()`
 
 ### JkArgument
 
@@ -114,7 +114,7 @@ Flags that execute immediately when encountered:
 .with_flag(
     JkFlag::new("version")
         .with_short("v")
-        .with_short_curcuit(|| {
+        .with_short_circuit(|| {
             println!("v1.0.0");
             std::process::exit(0);
         })

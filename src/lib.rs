@@ -176,7 +176,7 @@ impl JkFlag {
         self
     }
 
-    pub fn with_short_curcuit(mut self, execute: fn()) -> Self {
+    pub fn with_short_circuit(mut self, execute: fn()) -> Self {
         self.short_circuit = Some(execute);
         self
     }

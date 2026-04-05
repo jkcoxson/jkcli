@@ -44,8 +44,16 @@ impl JkCommand {
         let mut arg_index = 0;
 
         while let Some(arg) = args.next() {
-            // Check if it's a flag
-            if arg.starts_with('-') {
+            // Check if it's a flag.
+            // A token starting with '-' followed by a digit or '.' is a negative number,
+            // not a flag (e.g. "-122.5" should be treated as a positional argument).
+            let is_negative_number = arg.starts_with('-')
+                && arg.len() > 1
+                && arg
+                    .chars()
+                    .nth(1)
+                    .is_some_and(|c| c.is_ascii_digit() || c == '.');
+            if arg.starts_with('-') && !is_negative_number {
                 let mut found_flag = None;
                 if arg.starts_with("--") {
                     // looking for a long

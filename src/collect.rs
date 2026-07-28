@@ -17,6 +17,10 @@ pub struct CollectedArguments {
     arguments: VecDeque<String>,
 }
 
+fn print_help_hint() {
+    eprintln!("{}", "Use --help to see how to use this".dimmed());
+}
+
 impl JkCommand {
     pub fn collect(&self) -> Option<CollectedArguments> {
         let mut args = std::env::args();
@@ -39,7 +43,7 @@ impl JkCommand {
         let mut flags = HashMap::new();
         let mut subcommands = HashMap::new();
         let mut arguments = VecDeque::new();
-        let mut help_printed = false;
+        let mut hint_printed = false;
 
         let mut arg_index = 0;
 
@@ -96,9 +100,9 @@ impl JkCommand {
                                     None => {
                                         // ask the user for input
                                         if arg.required {
-                                            if !help_printed {
-                                                self.print_help();
-                                                help_printed = true;
+                                            if !hint_printed {
+                                                print_help_hint();
+                                                hint_printed = true;
                                             }
                                             match &arg.kind {
                                                 ArgKind::Choice(items) => {
@@ -173,16 +177,16 @@ impl JkCommand {
                 }
                 arg_index += 1;
             } else {
-                eprintln!("{}", format!("Unused argument `{arg}`").yellow());
+                eprintln!("{}", format!("Ignoring invalid argument `{arg}`").yellow());
             }
         }
 
         // make sure we've collected everything we needed
         for a in &self.arguments[arg_index..] {
             if a.required {
-                if !help_printed {
-                    self.print_help();
-                    help_printed = true;
+                if !hint_printed {
+                    print_help_hint();
+                    hint_printed = true;
                 }
                 let value = match &a.kind {
                     ArgKind::Choice(items) => {
@@ -214,9 +218,9 @@ impl JkCommand {
                     continue;
                 }
 
-                if !help_printed {
-                    self.print_help();
-                    help_printed = true;
+                if !hint_printed {
+                    print_help_hint();
+                    hint_printed = true;
                 }
 
                 let value = match &flag_kind.kind {
@@ -241,8 +245,8 @@ impl JkCommand {
         }
 
         if self.subcommand_required && subcommands.is_empty() {
-            if !help_printed {
-                self.print_help();
+            if !hint_printed {
+                print_help_hint();
             }
 
             let mut items = self.subcommands.keys().collect::<Vec<&String>>();
